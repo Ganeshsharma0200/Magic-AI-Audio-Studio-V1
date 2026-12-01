@@ -1,0 +1,219 @@
+{
+  "hardware": {
+    "system": {
+      "system": "Windows",
+      "release": "10",
+      "version": "10.0.26200",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "cpu_cores_logical": 12,
+      "cpu_cores_physical": 8,
+      "cpu_name": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "ram_total_gb": 15.71,
+      "ram_free_gb": 2.78
+    },
+    "gpu": {
+      "has_nvidia_gpu": true,
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+          "vram_total_mb": 6141.0,
+          "vram_free_mb": 5920.0,
+          "vram_used_mb": 0.0,
+          "vram_total_gb": 6.0,
+          "vram_free_gb": 5.78,
+          "driver_version": "595.79",
+          "temperature_c": 62.0,
+          "utilization_pct": 0.0
+        }
+      ],
+      "primary_gpu": {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "vram_total_mb": 6141.0,
+        "vram_free_mb": 5920.0,
+        "vram_used_mb": 0.0,
+        "vram_total_gb": 6.0,
+        "vram_free_gb": 5.78,
+        "driver_version": "595.79",
+        "temperature_c": 62.0,
+        "utilization_pct": 0.0
+      },
+      "driver_version": "595.79",
+      "cuda_driver_version": "13.2",
+      "nvidia_smi_error": null
+    },
+    "disks": {
+      "studio_drive": "D:",
+      "studio_free_gb": 1.33,
+      "studio_total_gb": 200.0,
+      "studio_used_gb": 198.67,
+      "system_drive": "C:",
+      "system_free_gb": 14.31,
+      "system_total_gb": 275.67
+    },
+    "recommended_profile": {
+      "tier": "tier_2_low_vram_6gb",
+      "vram_gb": 6.0,
+      "ram_gb": 15.71,
+      "sequential_gpu_only": true,
+      "max_concurrent_gpu_jobs": 1,
+      "ace_step": {
+        "tier": "tier2",
+        "recommended_dit": "acestep-v15-turbo",
+        "offload_to_cpu": true,
+        "offload_dit_to_cpu": true,
+        "quantization": "int8_weight_only",
+        "init_llm": false,
+        "lm_model": null,
+        "lm_backend": "pt",
+        "max_duration_seconds": 480,
+        "max_batch_size": 1
+      },
+      "chatterbox": {
+        "device": "cuda",
+        "default_model": "multilingual_v3"
+      },
+      "rvc": {
+        "device": "cuda:0",
+        "is_half": true,
+        "f0_method": "rmvpe",
+        "train_batch_size_recommended": 4
+      },
+      "demucs": {
+        "device": "cuda",
+        "default_model": "htdemucs",
+        "segment_seconds": 7
+      },
+      "whisper": {
+        "device": "cuda",
+        "compute_type": "int8_float16",
+        "default_model": "small"
+      },
+      "warnings": [
+        "Detected 6.00 GB VRAM (NVIDIA GeForce RTX 4050 Laptop GPU). Sequential model loading, INT8 quantization, and CPU offloading are enabled automatically.",
+        "Detected 15.71 GB system RAM. Keep only one heavy model loaded at a time and unload Ollama before audio inference.",
+        "System drive C: has only 14.31 GB free. All model caches and environments are directed to D:."
+      ]
+    }
+  },
+  "import_checks": {
+    "backend": {
+      "ok": true,
+      "detail": "backend ok"
+    },
+    "ace_step": {
+      "ok": true,
+      "detail": "ace_step ok cuda=True"
+    },
+    "chatterbox": {
+      "ok": true,
+      "detail": "chatterbox ok cuda=True"
+    },
+    "rvc": {
+      "ok": true,
+      "detail": "rvc ok cuda=True"
+    },
+    "demucs": {
+      "ok": true,
+      "detail": "demucs ok cuda=True"
+    },
+    "whisper": {
+      "ok": true,
+      "detail": "whisper ok cuda_devs=1"
+    }
+  },
+  "acceptance_tests": [
+    {
+      "id": 1,
+      "name": "Hindi song with vocals/instruments",
+      "status": "UNVERIFIED",
+      "detail": "ACE-Step 1.5 weights or env not ready yet.",
+      "artifacts": []
+    },
+    {
+      "id": 2,
+      "name": "Original English instrumental",
+      "status": "UNVERIFIED",
+      "detail": "ACE-Step 1.5 weights or env not ready yet.",
+      "artifacts": []
+    },
+    {
+      "id": 3,
+      "name": "Authorized voice profile",
+      "status": "UNVERIFIED",
+      "detail": "Chatterbox weights or env not ready yet.",
+      "artifacts": []
+    },
+    {
+      "id": 4,
+      "name": "Three scripts using same voice profile",
+      "status": "UNVERIFIED",
+      "detail": "Requires Chatterbox + profile from #3.",
+      "artifacts": []
+    },
+    {
+      "id": 5,
+      "name": "Reuse voice profile after restart",
+      "status": "UNVERIFIED",
+      "detail": "Requires profile from #3.",
+      "artifacts": []
+    },
+    {
+      "id": 6,
+      "name": "Singing training smoke-test (RVC v2)",
+      "status": "FAILED",
+      "detail": "[rvc] Command failed (1): D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Scripts\\python.exe D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\engines\\rvc\\train_wrapper.py -e acc_rvc_smoke -sr 40k -f0 1 -bs 1 -te 2 -se 2 -l 1 -c 0 -sw 1 -v v2 -pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth\nimage.py\", line 133, in _draw_list_compositing_images\n    a.draw(renderer)\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\artist.py\", line 71, in draw_wrapper\n    return draw(artist, renderer)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\axes\\_base.py\", line 3372, in draw\n    mimage._draw_list_compositing_images(\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\image.py\", line 133, in _draw_list_compositing_images\n    a.draw(renderer)\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\artist.py\", line 71, in draw_wrapper\n    return draw(artist, renderer)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\image.py\", line 640, in draw\n    im, l, b, trans = self.make_image(\n                      ^^^^^^^^^^^^^^^^\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\image.py\", line 943, in make_image\n    return self._make_image(self._A, bbox, transformed_bbox, clip,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\image.py\", line 543, in _make_image\n    res = _resample(self, A, out_shape, t)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\environments\\rvc\\Lib\\site-packages\\matplotlib\\image.py\", line 206, in _resample\n    out = np.zeros(out_shape + data.shape[2:], data.dtype)  # 2D->2D, 3D->3D.\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nnumpy.core._exceptions._ArrayMemoryError: Unable to allocate 2.83 MiB for an array with shape (127, 730, 4) and data type float64\n",
+      "artifacts": []
+    },
+    {
+      "id": 7,
+      "name": "Convert singing (Demucs + RVC)",
+      "status": "UNVERIFIED",
+      "detail": "Requires RVC trained checkpoint + Demucs.",
+      "artifacts": []
+    },
+    {
+      "id": 8,
+      "name": "Batch songs execution",
+      "status": "UNVERIFIED",
+      "detail": "ACE-Step model not downloaded; queue persistence verified in test #12.",
+      "artifacts": []
+    },
+    {
+      "id": 9,
+      "name": "WAV/MP3/FLAC exports",
+      "status": "PASSED",
+      "detail": "Exported & verified WAV, MP3, FLAC",
+      "artifacts": [
+        "D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\outputs\\acceptance_tests\\export_check.wav",
+        "D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\outputs\\acceptance_tests\\export_check.mp3",
+        "D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\outputs\\acceptance_tests\\export_check.flac"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Playable MP4 lyrics video",
+      "status": "PASSED",
+      "detail": "Rendered 1280x720 MP4 (89640 bytes)",
+      "artifacts": [
+        "D:\\my learning\\ai song genaetor\\Magic-AI-Audio-Studio\\outputs\\acceptance_tests\\acceptance_lyrics_video.mp4"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Interrupted download recovery",
+      "status": "PASSED",
+      "detail": "Verified via pytest Range resume + SHA256 test",
+      "artifacts": []
+    },
+    {
+      "id": 12,
+      "name": "Completed jobs persist after restart",
+      "status": "PASSED",
+      "detail": "Verified via SQLite reopen & queue recovery pytest",
+      "artifacts": []
+    }
+  ]
+}

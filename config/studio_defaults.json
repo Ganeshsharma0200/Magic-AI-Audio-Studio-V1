@@ -1,0 +1,33 @@
+{
+  "app_name": "Magic AI Audio Studio",
+  "version": "1.0.0",
+  "host": "127.0.0.1",
+  "backend_port": 8765,
+  "frontend_port": 5173,
+  "ace_step_port": 8001,
+  "ollama_url": "http://127.0.0.1:11434",
+  "ui_language": "en",
+  "theme": "dark",
+  "sequential_gpu_execution": true,
+  "unload_ollama_before_audio": true,
+  "max_heavy_gpu_jobs": 1,
+  "max_light_cpu_jobs": 2,
+  "default_audio_format": "wav",
+  "storage_paths": {
+    "models_dir": "models",
+    "model_cache_dir": "model_cache",
+    "environments_dir": "environments",
+    "repositories_dir": "repositories",
+    "voice_library_dir": "voice_library",
+    "datasets_dir": "datasets",
+    "projects_dir": "projects",
+    "outputs_dir": "outputs"
+  },
+  "vram_policy": {
+    "auto_detect": true,
+    "oom_retry_reduce_settings": true,
+    "preferred_precision": "fp16",
+    "ace_step_offload_threshold_gb": 12.0,
+    "ace_step_int8_threshold_gb": 16.0
+  }
+}
